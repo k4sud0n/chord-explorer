@@ -1,0 +1,51 @@
+services:
+
+  # ── 파이프라인 (DB 최초 생성 시 1회 실행) ────────────────────────────────────
+  # 사용법: docker compose --profile init run --rm pipeline
+  pipeline:
+    image: python:3.11-slim
+    volumes:
+      - ./backend:/workspace
+    working_dir: /workspace
+    command: >
+      sh -c "pip install -q -r requirements.txt &&
+             python pipeline/run_all.py"
+    profiles:
+      - init
+
+  # ── Hono API 서버 ─────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend-hono
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - DB_PATH=/app/data/processed/songs.db
+      - GRAPH_PATH=/app/data/processed/graph.json
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-nvidia/nemotron-3-super-120b-a12b:free}
+      # 프로덕션에서는 반드시 실제 도메인으로 설정할 것
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174}
+    healthcheck:
+      test: ["CMD", "node", "-e",
+        "fetch('http://localhost:8000/health').then(r=>r.json()).then(d=>{if(!d.db_ready)throw new Error('db not ready')}).catch(e=>{process.exit(1)})"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  # ── React 프론트엔드 ───────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

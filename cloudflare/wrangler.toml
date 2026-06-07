@@ -1,0 +1,30 @@
+name = "chord-explorer-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat_v2"]
+
+# ── D1 데이터베이스 ────────────────────────────────────────────────────────────
+# 생성: npx wrangler d1 create chord-explorer
+# 생성 후 database_id를 아래에 채워넣으세요
+[[d1_databases]]
+binding = "DB"
+database_name = "chord-explorer"
+database_id = "aca51100-a72d-4ab3-be04-9c3ae1a27b65"
+
+# ── KV 네임스페이스 ───────────────────────────────────────────────────────────
+[[kv_namespaces]]
+binding = "GRAPH_KV"
+id = "bb57d08d584f495dac43cbe9cbb0ac97"
+
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "0b3f1751f3ae4dd8b6b94906e4e34f0b"
+
+# ── 환경변수 (공개값) ──────────────────────────────────────────────────────────
+[vars]
+OPENROUTER_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
+# 프로덕션 배포 전 반드시 실제 Pages 도메인으로 변경
+ALLOWED_ORIGINS = "https://chord-explorer-cu0.pages.dev,https://3f6a54b5.chord-explorer-cu0.pages.dev"
+
+# ── 시크릿 ────────────────────────────────────────────────────────────────────
+# 값 설정: npx wrangler secret put OPENROUTER_API_KEY

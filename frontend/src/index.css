@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* ── 카드 ── */
+  .card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid #e8e8ed;
+    padding: 1.25rem;
+  }
+  .card-flat {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid #e8e8ed;
+    padding: 0.75rem 1rem;
+  }
+
+  /* ── 버튼 ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    background-color: #0071e3;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover:not(:disabled) { background-color: #0077ed; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: #6e6e73;
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .btn-ghost:hover { color: #1d1d1f; background-color: rgba(0,0,0,0.05); }
+
+  /* ── 인풋 ── */
+  .input-base {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #d2d2d7;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    color: #1d1d1f;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input-base::placeholder { color: #aeaeb2; }
+  .input-base:focus {
+    border-color: #0071e3;
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.12);
+  }
+  .input-base.ai-active {
+    border-color: #bf5af2;
+    box-shadow: 0 0 0 3px rgba(191,90,242,0.12);
+  }
+
+  /* ── 탭 ── */
+  .tab-btn {
+    padding: 0.375rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+  }
+  .tab-active   { background-color: #1d1d1f; color: #ffffff; }
+  .tab-bridge   { background-color: #bf5af2; color: #ffffff; }
+  .tab-inactive { color: #6e6e73; }
+  .tab-inactive:hover { color: #1d1d1f; background-color: rgba(0,0,0,0.04); }
+
+  /* ── 레이블 ── */
+  .data-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #aeaeb2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .data-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-top: 0.125rem;
+  }
+
+  /* ── 구분선 ── */
+  .divide-line-light > * + * {
+    border-top: 1px solid #e8e8ed;
+  }
+
+  /* ── 섹션 제목 ── */
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #aeaeb2;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* ── 스크롤바 ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 9999px; }
+
+/* ── 그래프 ── */
+.graph-container canvas { border-radius: 1rem; }
+
+/* ── 유틸 ── */
+.text-2xs { font-size: 0.688rem; line-height: 1rem; }
